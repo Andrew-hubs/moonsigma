@@ -1,0 +1,5 @@
+import {
+  "Andrew-hubs/moonsigma" @sigma,
+}
+
+pkgtype(kind: "executable")
