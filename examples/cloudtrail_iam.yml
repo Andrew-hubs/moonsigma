@@ -1,0 +1,18 @@
+title: AWS CloudTrail IAM Privilege Escalation
+id: 4a12c8e0-7d19-4a8e-8f11-223344556677
+status: test
+level: high
+tags:
+  - attack.privilege_escalation
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName:
+      - AttachUserPolicy
+      - PutUserPolicy
+  filter_error:
+    errorCode|exists: true
+  condition: selection and not filter_error

@@ -1,0 +1,24 @@
+title: PowerShell Encoded Command Execution
+id: 9b3e1120-2c44-4c6f-a90b-001122334455
+status: test
+level: critical
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_flag:
+    CommandLine|windash|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+  selection_payload:
+    CommandLine|base64offset|contains:
+      - 'powershell'
+      - 'DownloadString'
+  condition: selection_img and selection_flag and selection_payload
