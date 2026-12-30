@@ -7,6 +7,13 @@ import {
 }
 
 // Values
+pub fn json_to_yaml(@json.Json) -> YamlValue
+
+pub fn parse_yaml(String) -> YamlValue raise SigmaError
+
+pub fn parse_yaml_documents(String) -> Array[YamlValue] raise SigmaError
+
+pub fn yaml_to_json(YamlValue) -> @json.Json
 
 // Errors
 pub suberror SigmaError {
@@ -174,6 +181,18 @@ pub(all) struct ValidationIssue {
   level : IssueLevel
   message : String
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) enum YamlValue {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Float(Double)
+  Str(String)
+  Seq(Array[YamlValue])
+  Map(Array[(String, YamlValue)])
+}
+pub fn YamlValue::get(Self, String) -> Self?
 
 // Type aliases
 
