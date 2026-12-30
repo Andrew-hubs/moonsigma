@@ -10,6 +10,19 @@ pub suberror SigmaError {
 }
 
 ///|
+pub impl Show for SigmaError with fn output(self, logger) {
+  match self {
+    YamlError(line, col, msg) =>
+      logger.write_string("YamlError(\{line}:\{col}): \{msg}")
+    RuleError(msg) => logger.write_string("RuleError: \{msg}")
+    ConditionError(pos, msg) =>
+      logger.write_string("ConditionError(\{pos}): \{msg}")
+    ModifierError(msg) => logger.write_string("ModifierError: \{msg}")
+    CompileError(msg) => logger.write_string("CompileError: \{msg}")
+  }
+}
+
+///|
 #derive(Debug, Eq)
 pub(all) enum Severity {
   /// Severity levels defined by Sigma Specification v2.0.0.

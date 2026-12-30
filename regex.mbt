@@ -23,7 +23,6 @@ priv enum NfaInst {
   Char(ReCharClass, Bool, Int32) // (class, case_insensitive, next)
   Anchor(ReAnchor, Int32)
   Split(Int32, Int32)
-  Jump(Int32)
 }
 
 ///|
@@ -568,7 +567,6 @@ fn add_state_closure(
     }
     visited[s] = true
     match insts[s] {
-      Jump(next) => stack.push(next)
       Split(a, b) => {
         stack.push(b)
         stack.push(a)

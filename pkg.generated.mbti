@@ -43,6 +43,14 @@ pub fn parse_ipv4(String) -> UInt32?
 
 pub fn parse_ipv6(String) -> (UInt64, UInt64)?
 
+pub fn parse_rule(String) -> SigmaRule raise SigmaError
+
+pub fn parse_rule_json(@json.Json) -> SigmaRule raise SigmaError
+
+pub fn parse_rule_yaml_value(YamlValue) -> SigmaRule raise SigmaError
+
+pub fn parse_rules(String) -> Array[SigmaRule] raise SigmaError
+
 pub fn parse_yaml(String) -> YamlValue raise SigmaError
 
 pub fn parse_yaml_documents(String) -> Array[YamlValue] raise SigmaError
@@ -57,6 +65,8 @@ pub fn validate_cidr(String) -> Unit raise SigmaError
 
 pub fn validate_regex(String) -> Unit raise SigmaError
 
+pub fn validate_rule(SigmaRule) -> Array[ValidationIssue]
+
 pub fn wildcard_match(String, String, Bool) -> Bool
 
 pub fn yaml_to_json(YamlValue) -> @json.Json
@@ -69,6 +79,7 @@ pub suberror SigmaError {
   ModifierError(String)
   CompileError(String)
 }
+pub impl Show for SigmaError
 
 // Types and methods
 #derive(Eq, @debug.Debug)
