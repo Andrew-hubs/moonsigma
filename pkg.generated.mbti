@@ -7,11 +7,21 @@ import {
 }
 
 // Values
+pub fn eval_condition(ConditionExpr, Map[String, Bool], Array[String]) -> Bool raise SigmaError
+
+pub fn expand_quantifier_targets(String, Array[String]) -> Array[String]
+
 pub fn json_to_yaml(@json.Json) -> YamlValue
+
+pub fn match_selection_pattern(String, String) -> Bool
+
+pub fn parse_condition(String) -> ConditionExpr raise SigmaError
 
 pub fn parse_yaml(String) -> YamlValue raise SigmaError
 
 pub fn parse_yaml_documents(String) -> Array[YamlValue] raise SigmaError
+
+pub fn resolve_referenced_selections(ConditionExpr, Array[String]) -> Array[String]
 
 pub fn yaml_to_json(YamlValue) -> @json.Json
 
