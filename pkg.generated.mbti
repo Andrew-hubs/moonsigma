@@ -1,0 +1,180 @@
+// Generated file, DON'T EDIT IT
+package "Andrew-hubs/moonsigma"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+pub suberror SigmaError {
+  YamlError(Int32, Int32, String)
+  RuleError(String)
+  ConditionError(Int32, String)
+  ModifierError(String)
+  CompileError(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ConditionExpr {
+  Ident(String)
+  Not(ConditionExpr)
+  And(ConditionExpr, ConditionExpr)
+  Or(ConditionExpr, ConditionExpr)
+  Quantifier(QuantifierKind, String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FieldMatcher {
+  field : String
+  modifiers : Array[Modifier]
+  values : Array[SigmaValue]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FieldTrace {
+  field : String
+  modifiers : Array[String]
+  matched : Bool
+  matched_value : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IssueLevel {
+  Warning
+  Error
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LogSource {
+  category : String?
+  product : String?
+  service : String?
+  definition : String?
+}
+pub fn LogSource::empty() -> Self
+pub fn LogSource::matches(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MatchResult {
+  matched : Bool
+  rule_title : String
+  rule_id : String?
+  level : Severity?
+  tags : Array[String]
+  selection_traces : Array[SelectionTrace]
+}
+pub fn MatchResult::to_json(Self) -> @json.Json
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Modifier {
+  Contains
+  StartsWith
+  EndsWith
+  All
+  Cased
+  Re
+  Base64
+  Base64Offset
+  Utf16Le
+  Utf16Be
+  Utf16
+  Wide
+  Cidr
+  Exists
+  Lt
+  Lte
+  Gt
+  Gte
+  Windash
+  Expand
+}
+pub fn Modifier::from_string(String) -> Self?
+pub fn Modifier::to_label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum QuantifierKind {
+  OneOf
+  AllOf
+  CountOf(Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Selection {
+  Keywords(Array[SigmaValue])
+  Map(Array[FieldMatcher])
+  MapList(Array[Array[FieldMatcher]])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SelectionTrace {
+  name : String
+  matched : Bool
+  fields : Array[FieldTrace]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Severity {
+  Informational
+  Low
+  Medium
+  High
+  Critical
+  Custom(String)
+}
+pub fn Severity::from_string(String) -> Self
+pub fn Severity::to_label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SigmaRule {
+  title : String
+  id : String?
+  status : String?
+  description : String?
+  author : String?
+  date : String?
+  modified : String?
+  references : Array[String]
+  tags : Array[String]
+  level : Severity?
+  logsource : LogSource
+  selections : Array[(String, Selection)]
+  conditions : Array[ConditionExpr]
+  condition_raw : Array[String]
+  falsepositives : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SigmaValue {
+  Str(String)
+  Int(Int64)
+  Float(Double)
+  Bool(Bool)
+  Null
+}
+pub fn SigmaValue::as_text(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SqlDialect {
+  Sqlite
+  StandardSql
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SqlQuery {
+  where_clause : String
+  warnings : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationIssue {
+  level : IssueLevel
+  message : String
+}
+
+// Type aliases
+
+// Traits
