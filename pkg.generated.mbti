@@ -23,6 +23,10 @@ pub fn encode_utf16le(String) -> Array[Byte]
 
 pub fn eval_condition(ConditionExpr, Map[String, Bool], Array[String]) -> Bool raise SigmaError
 
+pub fn evaluate(SigmaRule, @json.Json, placeholders? : Map[String, Array[String]]) -> Bool raise SigmaError
+
+pub fn evaluate_with_trace(SigmaRule, @json.Json, placeholders? : Map[String, Array[String]]) -> MatchResult raise SigmaError
+
 pub fn expand_pattern_variants(String, Array[Modifier], Map[String, Array[String]]) -> (Array[String], Bool)
 
 pub fn expand_placeholders(String, Map[String, Array[String]]) -> Array[String]
@@ -165,6 +169,17 @@ pub(all) enum QuantifierKind {
   AllOf
   CountOf(Int32)
 }
+
+pub struct RuleEngine {
+  rules : Array[SigmaRule]
+  placeholders : Map[String, Array[String]]
+}
+pub fn RuleEngine::add_rule(Self, SigmaRule) -> Unit
+pub fn RuleEngine::add_yaml(Self, String) -> Int32 raise SigmaError
+pub fn RuleEngine::evaluate_batch(Self, Array[@json.Json], logsource? : LogSource) -> Array[(Int32, Array[MatchResult])] raise SigmaError
+pub fn RuleEngine::evaluate_event(Self, @json.Json, logsource? : LogSource) -> Array[MatchResult] raise SigmaError
+pub fn RuleEngine::new(placeholders? : Map[String, Array[String]]) -> Self
+pub fn RuleEngine::rule_count(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Selection {
