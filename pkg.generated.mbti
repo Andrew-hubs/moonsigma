@@ -11,6 +11,10 @@ pub fn cidr_match(String, String) -> Bool raise SigmaError
 
 pub fn compare_numeric(Modifier, Double, Double) -> Bool
 
+pub fn compile_to_sql_select(SigmaRule, config? : SqlCompilerConfig) -> String raise SigmaError
+
+pub fn compile_to_sql_where(SigmaRule, config? : SqlCompilerConfig) -> SqlQuery raise SigmaError
+
 pub fn encode_base64(Array[Byte]) -> String
 
 pub fn encode_base64_offset(Array[Byte]) -> Array[String]
@@ -235,6 +239,15 @@ pub(all) enum SigmaValue {
   Null
 }
 pub fn SigmaValue::as_text(Self) -> String
+
+pub(all) struct SqlCompilerConfig {
+  dialect : SqlDialect
+  table_name : String
+  field_map : Map[String, String]
+  keyword_columns : Array[String]
+  placeholders : Map[String, Array[String]]
+}
+pub fn SqlCompilerConfig::default() -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum SqlDialect {
